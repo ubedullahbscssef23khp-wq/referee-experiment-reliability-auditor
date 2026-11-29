@@ -104,7 +104,7 @@ python demo/verify_demo.py
   - 1 skip is a POSIX-only test.
 - **Sprint tests:** the 51 tests in `tests/test_snapshot_workflow.py`, the 4 in `tests/test_demo_and_benchmark.py` the 52 in `tests/test_rf003_correctness.py` and the 44 in `tests/test_rf003_reliability.py` all pass.
 - **Demo check:** `python demo/verify_demo.py` prints `DEMO CHECK: PASSED`.
-- **CI:** the GitHub Actions workflow exists but **has not run**.
+- **CI:** GitHub Actions run #1 (`tests` workflow, offline suite on Windows with Python 3.14) **passed** on commit `26a6990` (2026-11-29).
 
 ## Disclosures (state these in the submission and the video)
 - **Benchmark:** the 13/13 result comes from a **synthetic** seeded-defect corpus written by this project. It is not real-world accuracy.
@@ -125,7 +125,7 @@ python demo/verify_demo.py
 ## Submission checklist
 - [x] `LICENSE` added: MIT, `Copyright (c) 2026 Ubedullah Allah Dino`.
 - [ ] Git repository initialised, committed and pushed to GitHub. **Needs your approval;** see `docs/release/release-checklist.md`.
-- [ ] First CI run reviewed, after the push.
+- [x] First CI run reviewed: run #1 passed on commit `26a6990`.
 - [ ] Demo video recorded (2–3 min, following `demo-video-script.md`) and uploaded. **Needs you.**
 - [ ] Optional: a human timing trial run with `benchmark/README.md`; record the results there.
 - [ ] Optional: a snapshot captured from your own Flagsmith account, rehearsed off camera.

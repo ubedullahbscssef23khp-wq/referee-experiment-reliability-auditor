@@ -64,4 +64,4 @@ If anything misbehaves while recording:
 - **Accuracy:** "accurate on real projects", "catches all experiment bugs", "100% detection". The benchmark is a small synthetic corpus written by this project.
 - **Readiness:** "production-ready", "secure", "fully autonomous" or "AI-powered analysis". REFEREE is deterministic, and every change needs a human.
 - **Statistics:** "REFEREE decides the winner" or "computes significance". Flagsmith does that.
-- **Platforms:** "cross-platform", or "tested in CI". Only Windows 10 with Python 3.14 has run the suite, and CI has not run.
+- **Platforms:** "cross-platform". The suite has run only on Windows with Python 3.14: locally on Windows 10, and in CI on a GitHub Windows runner (run #1 passed). Linux and macOS have not run it.

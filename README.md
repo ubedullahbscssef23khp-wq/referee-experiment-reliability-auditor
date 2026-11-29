@@ -69,8 +69,10 @@ referee experiment <repo> --snapshot <flagsmith-snapshot-dir> --apply --report <
 Without Flagsmith data, `referee scan`, `fix` and `verdict` run the code checks, with the metric event typed by you (`--metric-event`).
 
 ## Installation
-Python 3.10 or later according to the package metadata, but only Python 3.14 has been tested; the test suite needs 3.12 or later. From a checkout:
+Python 3.10 or later according to the package metadata, but only Python 3.14 has been tested; the test suite needs 3.12 or later.
 ```bash
+git clone https://github.com/ubedullahbscssef23khp-wq/referee-experiment-reliability-auditor.git
+cd referee-experiment-reliability-auditor
 python -m pip install -e ".[dev]"     # or: python -m pip install .
 ```
 This installs the `referee` command; `python -m referee` is equivalent. The only runtime dependency is `pydantic`. No Flagsmith account is needed for the demo.
@@ -177,7 +179,7 @@ python -m pytest -q -p no:cacheprovider
   - 11 of the skipped tests use symlinks, which need Developer Mode or admin rights.
   - 1 skipped test is POSIX-only.
 - **Offline suite:** a guard fails any non-loopback connection made by the test process, and the Flagsmith CLI is never executed. The guard does not cover child processes; the snapshot tests separately assert that no process is started.
-- **CI:** `.github/workflows/tests.yml` (Windows, Python 3.14) has **not run yet**.
+- **CI:** `.github/workflows/tests.yml`: GitHub Actions run #1 (`tests` workflow, offline suite on Windows with Python 3.14) **passed** on commit `26a6990` (2026-11-29). It runs the offline suite, the demo check and the benchmark.
 
 ## Verification status
 | Area | Status |
@@ -188,7 +190,7 @@ python -m pytest -q -p no:cacheprovider
 | Linux, macOS, Python 3.10–3.13 | **Unverified** |
 | Real application repositories | **None audited**; synthetic fixtures are not real-application qualification |
 | Human time saved | **Not measured** (protocol in `benchmark/README.md`) |
-| GitHub Actions CI | Workflow prepared, **not run** |
+| GitHub Actions CI | **Passed** on GitHub Actions (run #1, Windows runner, Python 3.14) for commit `26a6990`; other platforms not run |
 
 ## Known limitations
 - **The scanner is textual and heuristic.** It is not a JavaScript/JSX parser and does no cross-file data flow. Files with JSX closing tags have their pass results reported as UNKNOWN.
