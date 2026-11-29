@@ -11,10 +11,11 @@ This checklist is for preparing the repository for publication, or for a later r
 - [ ] The commit author name and email are the identity the maintainer wants to show publicly.
 
 ## First publication
-- [ ] Create the GitHub repository as **private** and push `main`.
-- [ ] Enable **private vulnerability reporting** (Settings → Code security). `SECURITY.md` points reporters to it.
-- [ ] Let `.github/workflows/tests.yml` run. Record the result in the README's verification table. Add a status badge only after a successful run.
-- [ ] Review the repository on GitHub. Only then decide on public visibility.
+Status verified on 2026-11-29:
+- [x] Created the GitHub repository as **private** and pushed `main` (first commit `26a6990`).
+- [ ] Enable **private vulnerability reporting** (Settings → Code security). `SECURITY.md` points reporters to it. **Not enabled yet:** the GitHub API reports `"enabled": false`.
+- [x] Let `.github/workflows/tests.yml` run, and record the result in the README's verification table. Runs #1 (`26a6990`) and #2 (`4ec6d4c`) passed. No status badge has been added.
+- [x] Reviewed the repository, then made it public. Anonymous access returns HTTP 200, and the API reports `visibility: public`.
 
 ## Keep true over time
 - [ ] The README status, the verification table and `SECURITY.md` match the latest evidence.

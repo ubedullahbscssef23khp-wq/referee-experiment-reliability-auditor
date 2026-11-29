@@ -2,6 +2,8 @@
 
 Dates: 2026-11-29 (sprint and completion pass). Baseline and gap analysis: [competition-baseline.md](competition-baseline.md).
 
+> **Historical, pre-publication assessment.** The verdict, scorecard, evidence and risks below record the state *before* the repository was published. They are kept unchanged as evidence. Several items have since been resolved (CI, publication, the real-account snapshot, the demo recording). The current state is in [Final publication and submission status — 2026-11-29](#final-publication-and-submission-status--2026-11-29) at the end of this file.
+
 ## Verdict: READY WITH CONDITIONS
 **Ready:** the primary workflow works end to end. It is backed by tests, a repeatable scripted demo check and a clean install of the publication files:
 - Flagsmith configuration (snapshot) drives the audit;
@@ -78,3 +80,28 @@ The 12 skips: 11 symlink tests (WinError 1314: no Developer Mode or admin rights
 - The scanner is heuristic, and JSX is largely UNKNOWN.
 - An incomplete-evidence KEEP RUNNING exits 0. This is documented, and the output prints `NOT A CLEAN AUDIT`.
 - The fixture/test feature key `checkout_button_copy` matches a real development flag name. It is not an ID; renaming it is the maintainer's choice.
+
+## Final publication and submission status — 2026-11-29
+Each item below was checked on 2026-11-29 against the repository, the public GitHub API, and the local artifacts.
+
+| Item | Status | Evidence |
+|---|---|---|
+| Repository visibility | **Public** | Anonymous access returns HTTP 200; the API reports `"visibility": "public"` |
+| Branch and commits | `main`: `26a6990` (initial release), then `4ec6d4c` (documentation) | `git ls-remote origin refs/heads/main` matched the local `HEAD` |
+| CI | **Passed** on every pushed commit: [run #1](https://github.com/ubedullahbscssef23khp-wq/referee-experiment-reliability-auditor/actions/runs/46259452084) on `26a6990`, [run #2](https://github.com/ubedullahbscssef23khp-wq/referee-experiment-reliability-auditor/actions/runs/46260471865) on `4ec6d4c` | `tests` workflow, Windows runner, Python 3.14; conclusion `success` |
+| Full test suite (local) | 943 collected, **931 passed, 0 failed**, 12 skipped, exit 0 | CPython 3.14.3; JUnit report. The skips are 11 symlink tests (WinError 1314) and 1 POSIX-only test |
+| Demo check | `DEMO CHECK: PASSED`, exit 0 | `python demo/verify_demo.py` |
+| Benchmark (synthetic) | 13/13 seeded defects detected, 0 false negatives, 0 unexpected FAIL or WARNING, exit 0 | `python benchmark/run_benchmark.py --repeats 3`. Not a real-world accuracy claim |
+| Real-account snapshot | **Verified** (read-only, 5 GET requests); audited against a **synthetic** app | [real-account-and-cli-verification.md](../security/real-account-and-cli-verification.md) |
+| Live CLI isolation | **Partial.** Live mode stays disabled | Loopback and keychain checks passed; OS-level egress blocking, real-host redirects and TLS not verified |
+| Demo recording | **Recorded locally**, not uploaded: 3 min 9 s, 1920×1080, 30 fps, H.264 + AAC narration (Windows built-in voice) | Recorded with every one of 28 verification gates passing. A frame review shows each stage. Not stored in this repository |
+| Private vulnerability reporting | **Not enabled** | The GitHub API reports `"enabled": false`. `SECURITY.md` also offers a fallback |
+| Hackathon submission form | **Not submitted** | Submission is the maintainer's action |
+
+**Remaining limitations (unchanged):**
+- The scanner is heuristic and covers JS/TS only; JSX gives UNKNOWN.
+- The full suite has only been run on Windows with Python 3.14.
+- No human time-saving has been measured.
+- REFEREE uses deterministic rules, with no AI/LLM features.
+- It never changes Flagsmith and never picks a winner.
+- It is not production-ready.

@@ -102,9 +102,9 @@ python demo/verify_demo.py
 - **Full suite:** `python -m pytest -q -p no:cacheprovider` gives 943 collected, **931 passed, 0 failed, 12 skipped**, exit 0.
   - 11 skips are symlink tests, which need Developer Mode or admin rights.
   - 1 skip is a POSIX-only test.
-- **Sprint tests:** the 51 tests in `tests/test_snapshot_workflow.py`, the 4 in `tests/test_demo_and_benchmark.py` the 52 in `tests/test_rf003_correctness.py` and the 44 in `tests/test_rf003_reliability.py` all pass.
+- **Sprint tests:** the 51 tests in `tests/test_snapshot_workflow.py`, the 4 in `tests/test_demo_and_benchmark.py`, the 52 in `tests/test_rf003_correctness.py` and the 44 in `tests/test_rf003_reliability.py` all pass.
 - **Demo check:** `python demo/verify_demo.py` prints `DEMO CHECK: PASSED`.
-- **CI:** GitHub Actions run #1 (`tests` workflow, offline suite on Windows with Python 3.14) **passed** on commit `26a6990` (2026-11-29).
+- **CI:** GitHub Actions `tests` workflow (offline suite on a Windows runner, Python 3.14) **passed** on every pushed commit so far: [run #1](https://github.com/ubedullahbscssef23khp-wq/referee-experiment-reliability-auditor/actions/runs/46259452084) on `26a6990` and [run #2](https://github.com/ubedullahbscssef23khp-wq/referee-experiment-reliability-auditor/actions/runs/46260471865) on `4ec6d4c` (latest verified, 2026-11-29). It runs the offline suite, the demo check and the benchmark.
 
 ## Disclosures (state these in the submission and the video)
 - **Benchmark:** the 13/13 result comes from a **synthetic** seeded-defect corpus written by this project. It is not real-world accuracy.
@@ -123,10 +123,24 @@ python demo/verify_demo.py
 - **Not production-ready.**
 
 ## Submission checklist
-- [x] `LICENSE` added: MIT, `Copyright (c) 2026 Ubedullah Allah Dino`.
-- [ ] Git repository initialised, committed and pushed to GitHub. **Needs your approval;** see `docs/release/release-checklist.md`.
-- [x] First CI run reviewed: run #1 passed on commit `26a6990`.
-- [ ] Demo video recorded (2–3 min, following `demo-video-script.md`) and uploaded. **Needs you.**
-- [ ] Optional: a human timing trial run with `benchmark/README.md`; record the results there.
-- [ ] Optional: a snapshot captured from your own Flagsmith account, rehearsed off camera.
-- [ ] Submission form filled in with the description above, the repository URL and the video URL. **Needs you.**
+Status as of 2026-11-29. Each completed item was verified; see [FINAL_SUBMISSION_READINESS.md](FINAL_SUBMISSION_READINESS.md).
+
+**Completed and verified**
+- [x] Public GitHub repository: <https://github.com/ubedullahbscssef23khp-wq/referee-experiment-reliability-auditor> (anonymous access returns HTTP 200; the API reports `visibility: public`).
+- [x] Repository initialised and pushed to `main`, without history rewrites.
+- [x] `LICENSE`: MIT, `Copyright (c) 2026 Ubedullah Allah Dino`.
+- [x] GitHub Actions passed on every pushed commit: [run #1](https://github.com/ubedullahbscssef23khp-wq/referee-experiment-reliability-auditor/actions/runs/46259452084) and [run #2](https://github.com/ubedullahbscssef23khp-wq/referee-experiment-reliability-auditor/actions/runs/46260471865).
+- [x] Full test suite: 943 collected, 931 passed, 0 failed, 12 skipped.
+- [x] Demo check: `python demo/verify_demo.py` prints `DEMO CHECK: PASSED`.
+- [x] Documentation and setup instructions: README (clone, install, run, environment variable names), `SECURITY.md`, `docs/`.
+- [x] Read-only audit of a real Flagsmith snapshot, against a synthetic app ([evidence](../docs/security/real-account-and-cli-verification.md)).
+- [x] Demo video recorded locally: 3 min 9 s, 1920×1080, H.264 with narration. It is not stored in this repository.
+
+**Not yet done (needs the maintainer)**
+- [ ] Demo video uploaded to a hosting platform, with a link that plays when signed out.
+- [ ] Official hackathon submission form submitted, with the repository URL and the video URL.
+- [ ] Submission confirmation received and saved.
+
+**Optional, not done**
+- [ ] Human timing trial ([benchmark/README.md](../benchmark/README.md)).
+- [ ] Verification of the CLI's isolation in an isolated VM ([live-cli-verification-request.md](../docs/security/live-cli-verification-request.md)).
