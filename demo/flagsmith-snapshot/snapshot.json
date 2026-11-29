@@ -1,0 +1,9 @@
+{
+  "format": "referee-flagsmith-snapshot/1",
+  "project": 1001,
+  "experiment": 2001,
+  "environment_name": "Demo",
+  "captured_at": "2026-01-01T00:00:00Z",
+  "synthetic": true,
+  "note": "Synthetic demo data in the shape of Flagsmith CLI output. Not a real Flagsmith project."
+}

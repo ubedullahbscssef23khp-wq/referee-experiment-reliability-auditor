@@ -1,0 +1,47 @@
+# --- Local environment and secrets: never publish ---
+.venv/
+venv/
+env/
+flagsmith.json
+flagsmith.env
+.env
+.env.*
+*.pem
+*.key
+
+# --- Local recovery copies and REFEREE runtime state ---
+_restore/
+.referee/
+.referee-*.tmp
+demo-work/
+
+# --- Python build and test artefacts ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.whl
+pip-wheel-metadata/
+.tox/
+.nox/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Coverage and temporary output ---
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.tmp
+*.log
+
+# --- Editor and OS files ---
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

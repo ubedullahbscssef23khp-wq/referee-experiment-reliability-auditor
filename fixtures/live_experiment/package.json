@@ -1,0 +1,1 @@
+{ "name": "synthetic-shop-live", "dependencies": { "@flagsmith/flagsmith": "^12.4.0" } }

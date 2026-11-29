@@ -1,0 +1,36 @@
+[project]
+name = "referee"
+version = "0.1.0"
+description = "Offline auditor for Flagsmith experiment instrumentation: evidence-backed findings, conservative verdicts, human-approved fixes"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["pydantic>=2.5"]
+keywords = ["flagsmith", "feature-flags", "experimentation", "ab-testing", "static-analysis", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+referee = "referee.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

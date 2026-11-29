@@ -1,0 +1,1 @@
+{ "name": "shop-nokey", "dependencies": { "@flagsmith/flagsmith": "^12.4.0" } }

@@ -1,0 +1,7 @@
+{
+  "name": "demo-shop",
+  "private": true,
+  "description": "SYNTHETIC demo application for REFEREE (not production code)",
+  "type": "module",
+  "dependencies": { "@flagsmith/flagsmith": "^12.4.0" }
+}

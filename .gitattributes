@@ -1,0 +1,3 @@
+# Line endings: the repository uses LF. Pin it for every checkout, including Windows machines and CI runners where
+# core.autocrlf would otherwise convert text files (fixtures included) to CRLF.
+* text=auto eol=lf

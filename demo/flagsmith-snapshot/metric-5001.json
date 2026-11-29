@@ -1,0 +1,8 @@
+{
+  "id": 5001,
+  "name": "Order completed",
+  "aggregation": "occurrence",
+  "direction": "up",
+  "definition": {"event": "order_completed", "version": 1},
+  "experiments": [{"id": 2001, "name": "Checkout CTA copy", "status": "running"}]
+}

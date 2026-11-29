@@ -1,0 +1,21 @@
+{
+  "id": 2001,
+  "name": "Checkout CTA copy",
+  "hypothesis": "A shorter call to action increases completed orders",
+  "status": "running",
+  "feature": {"id": 3001, "name": "checkout_cta_copy", "type": "MULTIVARIATE", "initial_value": "continue"},
+  "metrics": [{"id": 7001, "metric": 5001, "metric_name": "Order completed", "aggregation": "occurrence", "direction": "up"}],
+  "experiment_rollout": {
+    "enabled": true,
+    "rollout_percentage": 100.0,
+    "feature_state_value": {"type": "string", "value": "continue"},
+    "multivariate_feature_state_values": [{"multivariate_feature_option": 4001, "percentage_allocation": 50.0}],
+    "audience": {"match": "any", "segments": []}
+  },
+  "created_at": "2026-01-01T00:00:00Z",
+  "updated_at": "2026-01-01T00:00:00Z",
+  "started_at": "2026-01-01T00:00:00Z",
+  "ended_at": null,
+  "rollout_decision": null,
+  "rollout_variant": null
+}

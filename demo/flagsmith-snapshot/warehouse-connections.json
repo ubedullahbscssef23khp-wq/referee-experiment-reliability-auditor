@@ -1,0 +1,4 @@
+[
+  {"id": 6001, "warehouse_type": "flagsmith", "status": "connected", "status_detail": null, "name": "demo",
+   "total_events_received": 120}
+]
